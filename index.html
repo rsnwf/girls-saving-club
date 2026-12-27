@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e4ec"><title>Bloom Together · Girls' Saving Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#c76f98;--deep:#75415e;--pink:#f7dce8;--pale:#fff8fb;--lilac:#eee8f7;--cream:#fffdf8;--ink:#64485a;--muted:#9d7f90;--line:#f0dce6;--green:#789985;--shadow:0 12px 36px #9d6a8020}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8fb,#f7eff9 55%,#fffaf2);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+main{max-width:1100px;margin:auto;padding:30px 20px 60px}.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px;background:linear-gradient(120deg,#f6d9e5,#f1e8f8 65%,#fff1e7);box-shadow:var(--shadow)}
+.hero:after{content:"✿  ❀  ✿";position:absolute;right:26px;bottom:10px;font-size:54px;color:#fff8;transform:rotate(-10deg);letter-spacing:10px}
+.kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#98647f;font-weight:700}.hero h1{font:600 clamp(34px,6vw,55px) 'Playfair Display',serif;color:#854d6d;margin:10px 0 4px}.hero p{margin:0;max-width:520px;line-height:1.6;color:#865f75}.flowers{font-size:22px;margin-top:18px;letter-spacing:8px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.card,.panel{background:#ffffffd9;border:1px solid #fff;border-radius:22px;padding:19px;box-shadow:var(--shadow)}.metric-label{font-size:12px;color:var(--muted)}.metric{font:600 25px 'Playfair Display',serif;color:var(--deep);margin-top:8px}.metric-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{margin-bottom:16px}.panel h2{font:600 21px 'Playfair Display',serif;color:var(--deep);margin:0 0 14px}.progress{height:13px;background:#f5e8ef;border-radius:20px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#d88bad,#b69bd5);border-radius:20px;width:0;transition:width .2s}.split{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin:10px 0}
+.member{display:flex;align-items:center;gap:12px;margin:14px 0}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:600 18px 'Playfair Display';background:var(--pink);color:#995c7d}.member:nth-child(3) .avatar{background:var(--lilac);color:#806a9b}.member:nth-child(4) .avatar{background:#f9ecd9;color:#a47d4e}.member-info{flex:1}.member-info strong{display:block;font-size:14px}.member-info small{color:var(--muted)}.member-total{font-weight:700;font-size:13px;color:var(--deep)}
+.month{border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;background:#fffafd}.month-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.month-head strong{font:600 18px 'Playfair Display';color:var(--deep)}.pill{border-radius:30px;padding:5px 10px;background:#f8e6ef;color:#9b6480;font-size:10px;font-weight:700}
+.contrib{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;margin:10px 0}.contrib label{font-size:13px}.contrib input,.note-input{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;color:var(--ink);font:500 13px 'DM Sans';outline:none}.contrib input:focus,.note-input:focus{border-color:#cf8baa;box-shadow:0 0 0 3px #f7dce8}
+button{border:0;border-radius:12px;background:#bb7295;color:white;font:600 13px 'DM Sans';padding:11px 15px;cursor:pointer}button.secondary{background:#f6e5ed;color:#8e5a78}button:hover{filter:brightness(.97)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{background:linear-gradient(120deg,#fae5ed,#f1eafa);border-radius:18px;padding:17px;line-height:1.6;font:500 16px 'Playfair Display';color:#87536e}.status{font-size:11px;color:var(--muted);margin-top:10px}.status strong{color:var(--green)}footer{text-align:center;padding:22px;color:var(--muted);font:500 15px 'Playfair Display'}
+.settings{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.settings input{width:150px;border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--ink)}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:480px){main{padding:14px}.hero{padding:22px}.cards{gap:9px}.card{padding:14px}.metric{font-size:20px}.contrib{grid-template-columns:1fr 125px}}
+</style></head>
+<body><main>
+<header class="hero"><div class="kicker">A little club with a lovely goal</div><h1>Bloom Together ♡</h1><p>Three friends, one little dream. A shared place to save, celebrate every contribution, and grow our little fund together.</p><div class="flowers">🌷 ✿ 🌸 ❀</div></header>
+<section class="cards">
+<div class="card"><div class="metric-label">Total saved together</div><div class="metric" id="total">Rp 0</div><div class="metric-sub">Our combined savings</div></div>
+<div class="card"><div class="metric-label">Monthly group goal</div><div class="metric" id="groupGoal">Rp 600.000</div><div class="metric-sub">Rp 200.000 each</div></div>
+<div class="card"><div class="metric-label">Saving members</div><div class="metric">3 girls</div><div class="metric-sub">Rahma · Desty · Yudith</div></div>
+<div class="card"><div class="metric-label">Saving period</div><div class="metric" id="monthsCount">0 months</div><div class="metric-sub">Open-ended journey</div></div>
+</section>
+<div class="layout"><div>
+<section class="panel"><h2>🌸 Our savings progress</h2><div style="display:flex;align-items:end;justify-content:space-between;margin-bottom:10px"><div class="metric" style="font-size:30px" id="progressText">0%</div><small style="color:var(--muted)">of planned contributions</small></div><div class="progress"><div class="bar" id="progressBar"></div></div><div class="split"><span id="savedCaption">Saved: Rp 0</span><span id="plannedCaption">Plan: Rp 0</span></div></section>
+<section class="panel"><h2>♡ Our three lovely savers</h2><div id="memberSummary"></div></section>
+<section class="panel"><h2>💗 A little note for our girls</h2><div class="note">“Saving together makes even the smallest steps feel special. Consistency over perfection — let's bloom at our own pace.”</div></section>
+</div><div>
+<section class="panel"><h2>🌷 Club settings</h2><div class="settings"><label for="monthly">Monthly goal per person</label><input id="monthly" type="number" min="0" step="10000" value="200000"></div><div class="status" id="connection">Checking shared storage…</div></section>
+<section class="panel"><h2>🌼 Monthly contribution tracker</h2><div id="months"></div><div class="actions"><button id="addMonth">＋ Add next month</button><button class="secondary" id="refresh">Refresh</button></div><div class="status">Enter the amount each person actually saves. You can update a value later if needed.</div></section>
+<section class="panel"><h2>🌸 Share this club</h2><p style="font-size:13px;line-height:1.6;color:var(--muted)">Send this website link to Rahma, Desty, and Yudith so all three can access the tracker.</p><button id="copyLink">Copy dashboard link</button></section>
+</div></div><footer>Made with love for Rahma · Desty · Yudith ♡</footer></main>
+<script>
+const MEMBERS=["Rahma","Desty","Yudith"],fmt=n=>"Rp "+Number(n||0).toLocaleString("id-ID"),key="bloom-together-state-v1";
+let state={monthly:200000,months:["2026-10","2026-11","2026-12"],entries:{}};
+const el=id=>document.getElementById(id);
+function label(m){return new Date(m+"-01T12:00:00").toLocaleDateString("en-US",{month:"long",year:"numeric"})}
+function load(){try{const s=JSON.parse(localStorage.getItem(key)||"null");if(s)state={...state,...s}}catch(e){}}
+function saveLocal(){localStorage.setItem(key,JSON.stringify(state))}
+function render(){
+ el("monthly").value=state.monthly;el("total").textContent=fmt(Object.values(state.entries).reduce((a,b)=>a+(Number(b)||0),0));el("groupGoal").textContent=fmt(state.monthly*3);el("monthsCount").textContent=state.months.length+" months";
+ const total=Object.values(state.entries).reduce((a,b)=>a+(Number(b)||0),0),planned=state.monthly*3*state.months.length,pct=planned?Math.min(100,total/planned*100):0;
+ el("progressText").textContent=pct.toFixed(1)+"%";el("progressBar").style.width=pct+"%";el("savedCaption").textContent="Saved: "+fmt(total);el("plannedCaption").textContent="Plan: "+fmt(planned);
+ el("memberSummary").innerHTML=MEMBERS.map((m,i)=>{const t=state.months.reduce((a,mo)=>a+(Number(state.entries[mo+"|"+m])||0),0);return '<div class="member"><div class="avatar">'+m[0]+'</div><div class="member-info"><strong>'+m+'</strong><small>Monthly goal: '+fmt(state.monthly)+'</small></div><div class="member-total">'+fmt(t)+'</div></div>'}).join("");
+ el("months").innerHTML=state.months.map((mo,i)=>'<div class="month"><div class="month-head"><strong>'+label(mo)+'</strong><span class="pill">MONTH '+(i+1)+'</span></div>'+MEMBERS.map(m=>'<div class="contrib"><label for="'+encodeURIComponent(mo+"|"+m)+'">'+m+'</label><input inputmode="numeric" type="number" min="0" step="10000" id="'+encodeURIComponent(mo+"|"+m)+'" data-month="'+mo+'" data-member="'+m+'" placeholder="Amount in Rp" value="'+(state.entries[mo+"|"+m]??"")+'"></div>').join("")+'<div class="split" style="border-top:1px solid var(--line);padding-top:10px"><b>Month total</b><b>'+fmt(MEMBERS.reduce((a,m)=>a+(Number(state.entries[mo+"|"+m])||0),0))+'</b></div></div>').join("");
+ document.querySelectorAll("[data-month]").forEach(inp=>inp.addEventListener("change",()=>{state.entries[inp.dataset.month+"|"+inp.dataset.member]=Math.max(0,Number(inp.value)||0);persist();}));
+}
+async function persist(){saveLocal();render();if(window.supabaseClient){const rows=state.months.flatMap(m=>MEMBERS.map(name=>({month:m,member:name,amount:Number(state.entries[m+"|"+name])||0})));const {error}=await window.supabaseClient.from("contributions").upsert(rows,{onConflict:"month,member"});el("connection").innerHTML=error?'Shared database: <b>save failed</b> — '+error.message:'<strong>Connected: shared savings are syncing.</strong>';}}
+el("monthly").addEventListener("change",()=>{state.monthly=Math.max(0,Number(el("monthly").value)||0);persist()});
+el("addMonth").addEventListener("click",()=>{const [y,m]=state.months.at(-1).split("-").map(Number);const d=new Date(y,m,1),n=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");if(!state.months.includes(n))state.months.push(n);persist()});
+el("refresh").addEventListener("click",async()=>{if(window.supabaseClient){const {data,error}=await window.supabaseClient.from("contributions").select("*");if(!error&&data){data.forEach(r=>{if(!state.months.includes(r.month))state.months.push(r.month);state.entries[r.month+"|"+r.member]=r.amount});saveLocal();render();}}else{load();render()}});
+el("copyLink").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);el("copyLink").textContent="Link copied ♡"}catch(e){prompt("Copy this link:",location.href)}});
+load();render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Optional shared database: add your Supabase project URL and anon key here after setup.
+   Never put a service_role key in a public website. */
+const SUPABASE_URL=""; const SUPABASE_ANON_KEY="";
+if(SUPABASE_URL&&SUPABASE_ANON_KEY){window.supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);el("connection").innerHTML="<strong>Supabase configured.</strong>";}
+else{el("connection").textContent="Not connected to shared storage yet. Current entries are saved only in this browser until Supabase is configured.";}
+</script></body></html>

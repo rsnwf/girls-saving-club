@@ -27,7 +27,7 @@ button{border:0;border-radius:12px;background:#bb7295;color:white;font:600 13px 
 <div class="card"><div class="metric-label">Total saved together</div><div class="metric" id="total">Rp 0</div><div class="metric-sub">Our combined savings</div></div>
 <div class="card"><div class="metric-label">Monthly group goal</div><div class="metric" id="groupGoal">Rp 600.000</div><div class="metric-sub">Rp 200.000 each</div></div>
 <div class="card"><div class="metric-label">Saving members</div><div class="metric">3 girls</div><div class="metric-sub">Rahma · Desty · Yudith</div></div>
-<div class="card"><div class="metric-label">Saving period</div><div class="metric" id="monthsCount">0 months</div><div class="metric-sub">Open-ended journey</div></div>
+<div class="card"><div class="metric-label">Total group target</div><div class="metric" id="totalGoal">Rp 3.600.000</div><div class="metric-sub">October 2026 – March 2027</div></div>
 </section>
 <div class="layout"><div>
 <section class="panel"><h2>🌸 Our savings progress</h2><div style="display:flex;align-items:end;justify-content:space-between;margin-bottom:10px"><div class="metric" style="font-size:30px" id="progressText">0%</div><small style="color:var(--muted)">of planned contributions</small></div><div class="progress"><div class="bar" id="progressBar"></div></div><div class="split"><span id="savedCaption">Saved: Rp 0</span><span id="plannedCaption">Plan: Rp 0</span></div></section>
@@ -35,19 +35,19 @@ button{border:0;border-radius:12px;background:#bb7295;color:white;font:600 13px 
 <section class="panel"><h2>💗 A little note for our girls</h2><div class="note">“Saving together makes even the smallest steps feel special. Consistency over perfection — let's bloom at our own pace.”</div></section>
 </div><div>
 <section class="panel"><h2>🌷 Club settings</h2><div class="settings"><label for="monthly">Monthly goal per person</label><input id="monthly" type="number" min="0" step="10000" value="200000"></div><div class="status" id="connection">Checking shared storage…</div></section>
-<section class="panel"><h2>🌼 Monthly contribution tracker</h2><div id="months"></div><div class="actions"><button id="addMonth">＋ Add next month</button><button class="secondary" id="refresh">Refresh</button></div><div class="status">Enter the amount each person actually saves. You can update a value later if needed.</div></section>
+<section class="panel"><h2>🌼 Monthly contribution tracker</h2><div id="months"></div><div class="actions"><button class="secondary" id="refresh">Refresh</button></div><div class="status">Goal period: October 2026 to March 2027 (6 months).</div><div class="status">Enter the amount each person actually saves. You can update a value later if needed.</div></section>
 <section class="panel"><h2>🌸 Share this club</h2><p style="font-size:13px;line-height:1.6;color:var(--muted)">Send this website link to Rahma, Desty, and Yudith so all three can access the tracker.</p><button id="copyLink">Copy dashboard link</button></section>
 </div></div><footer>Made with love for Rahma · Desty · Yudith ♡</footer></main>
 <script>
 const MEMBERS=["Rahma","Desty","Yudith"],fmt=n=>"Rp "+Number(n||0).toLocaleString("id-ID"),key="bloom-together-state-v1";
-let state={monthly:200000,months:["2026-10","2026-11","2026-12"],entries:{}};
+const TARGET_MONTHS=["2026-10","2026-11","2027-01","2027-02","2027-03","2026-12"];\nlet state={monthly:200000,months:["2026-10","2026-11","2026-12","2027-01","2027-02","2027-03"],entries:{}};
 const el=id=>document.getElementById(id);
 function label(m){return new Date(m+"-01T12:00:00").toLocaleDateString("en-US",{month:"long",year:"numeric"})}
-function load(){try{const s=JSON.parse(localStorage.getItem(key)||"null");if(s)state={...state,...s}}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(key)||"null");if(s){state={...state,...s};state.months=[...new Set(["2026-10","2026-11","2026-12","2027-01","2027-02","2027-03",...(s.months||[])])].sort();}}catch(e){}}
 function saveLocal(){localStorage.setItem(key,JSON.stringify(state))}
 function render(){
- el("monthly").value=state.monthly;el("total").textContent=fmt(Object.values(state.entries).reduce((a,b)=>a+(Number(b)||0),0));el("groupGoal").textContent=fmt(state.monthly*3);el("monthsCount").textContent=state.months.length+" months";
- const total=Object.values(state.entries).reduce((a,b)=>a+(Number(b)||0),0),planned=state.monthly*3*state.months.length,pct=planned?Math.min(100,total/planned*100):0;
+ el("monthly").value=state.monthly;el("total").textContent=fmt(Object.values(state.entries).reduce((a,b)=>a+(Number(b)||0),0));el("groupGoal").textContent=fmt(state.monthly*3);el("totalGoal").textContent=fmt(state.monthly*3*6);
+ const total=Object.values(state.entries).reduce((a,b)=>a+(Number(b)||0),0),planned=state.monthly*3*6,pct=planned?Math.min(100,total/planned*100):0;
  el("progressText").textContent=pct.toFixed(1)+"%";el("progressBar").style.width=pct+"%";el("savedCaption").textContent="Saved: "+fmt(total);el("plannedCaption").textContent="Plan: "+fmt(planned);
  el("memberSummary").innerHTML=MEMBERS.map((m,i)=>{const t=state.months.reduce((a,mo)=>a+(Number(state.entries[mo+"|"+m])||0),0);return '<div class="member"><div class="avatar">'+m[0]+'</div><div class="member-info"><strong>'+m+'</strong><small>Monthly goal: '+fmt(state.monthly)+'</small></div><div class="member-total">'+fmt(t)+'</div></div>'}).join("");
  el("months").innerHTML=state.months.map((mo,i)=>'<div class="month"><div class="month-head"><strong>'+label(mo)+'</strong><span class="pill">MONTH '+(i+1)+'</span></div>'+MEMBERS.map(m=>'<div class="contrib"><label for="'+encodeURIComponent(mo+"|"+m)+'">'+m+'</label><input inputmode="numeric" type="number" min="0" step="10000" id="'+encodeURIComponent(mo+"|"+m)+'" data-month="'+mo+'" data-member="'+m+'" placeholder="Amount in Rp" value="'+(state.entries[mo+"|"+m]??"")+'"></div>').join("")+'<div class="split" style="border-top:1px solid var(--line);padding-top:10px"><b>Month total</b><b>'+fmt(MEMBERS.reduce((a,m)=>a+(Number(state.entries[mo+"|"+m])||0),0))+'</b></div></div>').join("");
@@ -55,7 +55,7 @@ function render(){
 }
 async function persist(){saveLocal();render();if(window.supabaseClient){const rows=state.months.flatMap(m=>MEMBERS.map(name=>({month:m,member:name,amount:Number(state.entries[m+"|"+name])||0})));const {error}=await window.supabaseClient.from("contributions").upsert(rows,{onConflict:"month,member"});el("connection").innerHTML=error?'Shared database: <b>save failed</b> — '+error.message:'<strong>Connected: shared savings are syncing.</strong>';}}
 el("monthly").addEventListener("change",()=>{state.monthly=Math.max(0,Number(el("monthly").value)||0);persist()});
-el("addMonth").addEventListener("click",()=>{const [y,m]=state.months.at(-1).split("-").map(Number);const d=new Date(y,m,1),n=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");if(!state.months.includes(n))state.months.push(n);persist()});
+
 el("refresh").addEventListener("click",async()=>{if(window.supabaseClient){const {data,error}=await window.supabaseClient.from("contributions").select("*");if(!error&&data){data.forEach(r=>{if(!state.months.includes(r.month))state.months.push(r.month);state.entries[r.month+"|"+r.member]=r.amount});saveLocal();render();}}else{load();render()}});
 el("copyLink").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);el("copyLink").textContent="Link copied ♡"}catch(e){prompt("Copy this link:",location.href)}});
 load();render();
